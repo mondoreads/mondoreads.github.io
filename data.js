@@ -33,7 +33,7 @@ window.SITE = {
       cover: "covers/east-of-eden.jpg",
       note: "Chapters are official. Page numbers are the Penguin paperback, so check your copy. Read each section by its date and the episode is waiting for you.",
       sections: [
-        { ep: 1, chapters: "Ch. 1–7",   pages: "1–71",    readBy: "2026-11-15", video: "" },
+        { ep: 1, chapters: "Ch. 1–7",   pages: "1–71",    readBy: "2026-11-15", video: "https://youtu.be/u8u69_MEoVE" },
         { ep: 2, chapters: "Ch. 8–11",  pages: "72–128",  readBy: "2026-11-22", video: "", note: "End of Part One" },
         { ep: 3, chapters: "Ch. 12–17", pages: "129–205", readBy: "2026-11-29", video: "" },
         { ep: 4, chapters: "Ch. 18–22", pages: "205–275", readBy: "2026-12-06", video: "", note: "End of Part Two" },
