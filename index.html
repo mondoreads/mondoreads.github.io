@@ -39,6 +39,11 @@ h2{font:800 34px/1.15 Fraunces,serif;margin-bottom:8px}
 .sub{color:var(--muted);margin-bottom:26px}
 .video{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.facade{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#000;cursor:pointer}
+.facade img{width:100%;height:100%;object-fit:cover;display:block}
+.pbtn{position:absolute;left:50%;top:50%;width:76px;height:54px;margin:-27px 0 0 -38px;border-radius:14px;background:rgba(202,58,48,.95);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.pbtn svg{width:26px;height:26px;fill:#fff;margin-left:4px}
+.facade:hover .pbtn{background:#e0443a}
 .video .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--muted);padding:20px}
 .now{display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:start;margin-bottom:28px}
 .cover{aspect-ratio:2/3;border-radius:8px;background:linear-gradient(160deg,#2e4d3a,#14281d);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;padding:14px;font:800 20px/1.1 Fraunces,serif;box-shadow:0 12px 30px rgba(0,0,0,.35)}
@@ -187,7 +192,7 @@ tr.next td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
 </main>
 <footer><div class="wrap">Mondo Reads · <span id="year"></span></div></footer>
 
-<script src="data.js?v=1796533052"></script>
+<script src="data.js?v=1796533600"></script>
 <script>
 const S = window.SITE;
 const coverUrl = b => b.cover ? b.cover : b.isbn ? `https://covers.openlibrary.org/b/isbn/${b.isbn}-L.jpg` : '';
@@ -203,17 +208,18 @@ const $ = id => document.getElementById(id);
 // Episode links: pull the 11-character video ID out of any YouTube link (or a bare ID).
 const vid = u => { const m = String(u||'').trim().match(/(?:v=|youtu\.be\/|\/live\/|\/embed\/|^)([\w-]{11})(?=$|[?&#\/])/); return m ? m[1] : ''; };
 const now = new Date();
-const isLive = s => !!vid(s.video) && new Date(s.readBy+'T16:00:00') <= now;
+const postAt = d => new Date(d+'T16:00:00'); // episodes go up at 4 PM ET on their readBy date
+const isLive = s => !!vid(s.video) && postAt(s.readBy) <= now;
 const watchUrl = s => `https://www.youtube.com/watch?v=${vid(s.video)}`;
 const play = '<svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg>';
 
 $('icons').innerHTML = ['youtube','tiktok','instagram'].map(k=>`<a href="${S.links[k]}" target="_blank" rel="noopener" aria-label="${k}">${icons[k]}</a>`).join('');
 
-// A section is done on the day its episode posts, so the site flips to the next reading that day.
-const end = bk => new Date(bk.sections[bk.sections.length-1].readBy+'T00:00:00');
-let ci = S.reading.findIndex(bk => end(bk) > today); if (ci < 0) ci = S.reading.length-1;
+// A section is done once its episode posts (4 PM on readBy), so the site flips to the next reading then.
+const end = bk => postAt(bk.sections[bk.sections.length-1].readBy);
+let ci = S.reading.findIndex(bk => end(bk) > now); if (ci < 0) ci = S.reading.length-1;
 const c = S.reading[ci], after = S.reading[ci+1];
-const next = c.sections.find(s => new Date(s.readBy+'T00:00:00') > today) || c.sections[c.sections.length-1];
+const next = c.sections.find(s => postAt(s.readBy) > now) || c.sections[c.sections.length-1];
 $('cover').innerHTML = `<div class="fb">${esc(c.title)}<small style="display:block">${esc(c.author)}</small></div>` + ((c.cover||c.isbn) ? `<img src="${coverUrl(c)}" alt="${esc(c.title)} cover" onerror="this.remove()">` : '');
 $('nowtitle').textContent = c.title; $('nowby').textContent = c.author;
 const thenLine = (after && next === c.sections[c.sections.length-1])
@@ -223,13 +229,17 @@ $('nextcard').innerHTML = `<div class="k">Read this week</div><div class="big">$
 const liveEps = S.reading.flatMap(bk => bk.sections.filter(isLive).map(s => ({bk, s})));
 const latest = liveEps[liveEps.length-1];
 $('video').innerHTML = latest
-  ? `<iframe src="https://www.youtube-nocookie.com/embed/${vid(latest.s.video)}" title="${esc(latest.bk.title)}, episode ${latest.s.ep}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`
+  ? `<button class="facade" data-id="${vid(latest.s.video)}" aria-label="Play ${esc(latest.bk.title)}, episode ${latest.s.ep}"><img src="https://i.ytimg.com/vi/${vid(latest.s.video)}/maxresdefault.jpg" alt="" onload="if(this.naturalWidth<200)this.src=this.src.replace('maxresdefault','hqdefault')" onerror="this.src=this.src.replace('maxresdefault','hqdefault')"><span class="pbtn">${play}</span></button>`
   : `<div class="ph"><div><p>New episodes every Sunday.</p><p style="margin-top:14px"><a class="btn primary" href="${S.links.youtube}" target="_blank" rel="noopener">${icons.youtube}Watch on YouTube</a></p></div></div>`;
+$('video').addEventListener('click', e => {
+  const b = e.target.closest('.facade'); if (!b) return;
+  b.outerHTML = `<iframe src="https://www.youtube.com/embed/${b.dataset.id}?autoplay=1&playsinline=1&rel=0" title="Latest episode" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+});
 $('vcap').innerHTML = latest ? `${esc(latest.bk.title)} · Ep ${latest.s.ep}: ${esc(latest.s.chapters)} · <a href="${S.links.youtube}" target="_blank" rel="noopener">All episodes on YouTube →</a>` : '';
 
 const table = bk => `<table><thead><tr><th>Ep</th><th>Reading</th><th class="hide-sm">Pages</th><th>Read by</th></tr></thead><tbody>` + bk.sections.map(s => {
-  const d = new Date(s.readBy+'T00:00:00'); let cls='', badge='';
-  if (d <= today) cls='done'; else if (s===next) { cls='next'; badge=' <span class="pill">This week</span>'; }
+  let cls='', badge='';
+  if (postAt(s.readBy) <= now) cls='done'; else if (s===next) { cls='next'; badge=' <span class="pill">This week</span>'; }
   return `<tr class="${cls}"><td>${s.ep}</td><td>${esc(s.chapters)}${s.note?`<span class="tag">${esc(s.note)}</span>`:''}${isLive(s)?`<a class="watch" href="${watchUrl(s)}" target="_blank" rel="noopener" aria-label="Watch episode ${s.ep}">${play}Watch</a>`:''}</td><td class="hide-sm">${esc(s.pages)}</td><td>${fmt(s.readBy)}${badge}</td></tr>`;
 }).join('') + '</tbody></table>';
 $('schedtitle').textContent = c.title;
@@ -238,7 +248,7 @@ $('sched').outerHTML = '';
 document.querySelector('#p-schedule table').outerHTML = table(c) + (after ? `<h2 class="mt">Next: ${esc(after.title)}</h2><p class="sub">${esc(after.note)}</p>${table(after)}` : '');
 $('upnext').innerHTML = '<span style="border:0;padding-left:0;color:var(--ink);font-weight:600">After that:</span>' + S.upNext.map(b=>`<span>${esc(b)}</span>`).join('');
 
-const shown = S.library.filter(b => !b.revealOn || new Date(b.revealOn+'T00:00:00') <= today);
+const shown = S.library.filter(b => !b.revealOn || postAt(b.revealOn) <= now);
 $('books').innerHTML = shown.length ? shown.map(b => {
   const avg = b.reviews.reduce((a,r)=>a+r.score,0)/b.reviews.length;
   const rd = S.reading.find(r => r.title === b.title);
