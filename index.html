@@ -192,7 +192,7 @@ tr.next td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
 </main>
 <footer><div class="wrap">Mondo Reads · <span id="year"></span></div></footer>
 
-<script src="data.js?v=1796533700"></script>
+<script src="data.js?v=1796533800"></script>
 <script>
 const S = window.SITE;
 const coverUrl = b => b.cover ? b.cover : b.isbn ? `https://covers.openlibrary.org/b/isbn/${b.isbn}-L.jpg` : '';
@@ -229,10 +229,12 @@ $('nextcard').innerHTML = `<div class="k">Read this week</div><div class="big">$
 const liveEps = S.reading.flatMap(bk => bk.sections.filter(isLive).map(s => ({bk, s})));
 const latest = liveEps[liveEps.length-1];
 $('video').innerHTML = latest
-  ? `<button class="facade" data-id="${vid(latest.s.video)}" aria-label="Play ${esc(latest.bk.title)}, episode ${latest.s.ep}"><img src="https://i.ytimg.com/vi/${vid(latest.s.video)}/maxresdefault.jpg" alt="" onload="if(this.naturalWidth<200)this.src=this.src.replace('maxresdefault','hqdefault')" onerror="this.src=this.src.replace('maxresdefault','hqdefault')"><span class="pbtn">${play}</span></button>`
+  ? `<a class="facade" href="${watchUrl(latest.s)}" target="_blank" rel="noopener" data-id="${vid(latest.s.video)}" aria-label="Play ${esc(latest.bk.title)}, episode ${latest.s.ep}"><img src="https://i.ytimg.com/vi/${vid(latest.s.video)}/maxresdefault.jpg" alt="" onload="if(this.naturalWidth<200)this.src=this.src.replace('maxresdefault','hqdefault')" onerror="this.src=this.src.replace('maxresdefault','hqdefault')"><span class="pbtn">${play}</span></a>`
   : `<div class="ph"><div><p>New episodes every Sunday.</p><p style="margin-top:14px"><a class="btn primary" href="${S.links.youtube}" target="_blank" rel="noopener">${icons.youtube}Watch on YouTube</a></p></div></div>`;
 $('video').addEventListener('click', e => {
-  const b = e.target.closest('.facade'); if (!b) return;
+  // Phones open the YouTube app (reliable, and the subscribe button is right there); computers play inline.
+  const b = e.target.closest('.facade'); if (!b || matchMedia('(pointer:coarse)').matches) return;
+  e.preventDefault();
   b.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&playsinline=1&rel=0" title="Latest episode" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
 });
 $('vcap').innerHTML = latest ? `${esc(latest.bk.title)} · Ep ${latest.s.ep}: ${esc(latest.s.chapters)} · <a href="${S.links.youtube}" target="_blank" rel="noopener">All episodes on YouTube →</a>` : '';
