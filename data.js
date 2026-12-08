@@ -36,7 +36,7 @@ window.SITE = {
         { ep: 1, chapters: "Ch. 1–7",   pages: "1–71",    readBy: "2026-11-15", video: "https://youtu.be/u8u69_MEoVE" },
         { ep: 2, chapters: "Ch. 8–11",  pages: "72–128",  readBy: "2026-11-22", video: "https://youtu.be/D_Xjxz54mvM", note: "End of Part One" },
         { ep: 3, chapters: "Ch. 12–17", pages: "129–205", readBy: "2026-11-29", video: "https://youtu.be/yRJro7cFtgw" },
-        { ep: 4, chapters: "Ch. 18–22", pages: "205–275", readBy: "2026-12-06", video: "", note: "End of Part Two" },
+        { ep: 4, chapters: "Ch. 18–22", pages: "205–275", readBy: "2026-12-06", video: "https://youtu.be/ySTjcq11yL8", note: "End of Part Two" },
         { ep: 5, chapters: "Ch. 23–26", pages: "276–345", readBy: "2026-12-13", video: "" },
         { ep: 6, chapters: "Ch. 27–33", pages: "345–412", readBy: "2026-12-20", video: "", note: "End of Part Three" },
         { ep: 7, chapters: "Ch. 34–41", pages: "413–480", readBy: "2026-12-27", video: "" },
@@ -76,7 +76,8 @@ window.SITE = {
         { text: "…find some strong sure man, even though he may be wrong, and to dangle from his coattails.", where: "Ch. 2", by: "Mondo" },
         { text: "I believe there are monsters born in the world to human parents.", where: "Ch. 8", by: "Mondo" },
         { text: "The preciousness lies in the lonely mind of a man.", where: "Ch. 13", by: "Mondo" },
-        { text: "It would be absurd if we did not understand both angels and devils, since we invented them.", where: "Ch. 13", by: "Mondo" }
+        { text: "It would be absurd if we did not understand both angels and devils, since we invented them.", where: "Ch. 13", by: "Mondo" },
+        { text: "You're going to pass something down no matter what you do or if you do nothing.", where: "Ch. 18", by: "Mondo" }
       ]
     }
   ]
