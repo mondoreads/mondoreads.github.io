@@ -37,7 +37,7 @@ window.SITE = {
         { ep: 2, chapters: "Ch. 8–11",  pages: "72–128",  readBy: "2026-11-22", video: "https://youtu.be/D_Xjxz54mvM", note: "End of Part One" },
         { ep: 3, chapters: "Ch. 12–17", pages: "129–205", readBy: "2026-11-29", video: "https://youtu.be/yRJro7cFtgw" },
         { ep: 4, chapters: "Ch. 18–22", pages: "205–275", readBy: "2026-12-06", video: "https://youtu.be/ySTjcq11yL8", note: "End of Part Two" },
-        { ep: 5, chapters: "Ch. 23–26", pages: "276–345", readBy: "2026-12-13", video: "" },
+        { ep: 5, chapters: "Ch. 23–26", pages: "276–345", readBy: "2026-12-13", video: "https://youtu.be/fGjzr1yX6ps" },
         { ep: 6, chapters: "Ch. 27–33", pages: "345–412", readBy: "2026-12-20", video: "", note: "End of Part Three" },
         { ep: 7, chapters: "Ch. 34–41", pages: "413–480", readBy: "2026-12-27", video: "" },
         { ep: 8, chapters: "Ch. 42–48", pages: "480–538", readBy: "2027-01-03", video: "" },
